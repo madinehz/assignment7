@@ -1,5 +1,6 @@
 import { useFetch } from "../hooks/useFetch";
 import { fetchProducts } from "../api/productsApi";
+import ProductCard from "../components/ProductCard";
 
 export default function ProductList() {
   const { loading, error, data: products } = useFetch(
@@ -13,11 +14,11 @@ export default function ProductList() {
   return (
     <div>
       <h1>Products</h1>
-      <ul>
+      <div className="product-grid">
         {products.map((product) => (
-          <li key={product.id}>{product.title}</li>
+          <ProductCard key={product.id} product={product} />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
