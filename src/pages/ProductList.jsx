@@ -11,6 +11,7 @@ export default function ProductList() {
   );
 
   const query = searchParams.get("q") ?? "";
+  const category = searchParams.get("category") ?? "";
 
   function updateParam(name, value) {
     setSearchParams(
@@ -30,9 +31,15 @@ export default function ProductList() {
   if (loading) return <p>Loading products...</p>;
   if (error) return <p className="error">Error: {error.message}</p>;
 
-  const filteredProducts = products.filter((product) =>
-    product.title.toLowerCase().includes(query.toLowerCase())
-  );
+  const categories = [...new Set(products.map((product) => product.category))];
+
+  const filteredProducts = products.filter((product) => {
+    const matchesQuery = product.title
+      .toLowerCase()
+      .includes(query.toLowerCase());
+    const matchesCategory = category === "" || product.category === category;
+    return matchesQuery && matchesCategory;
+  });
 
   return (
     <div>
@@ -45,13 +52,29 @@ export default function ProductList() {
           value={query}
           onChange={(e) => updateParam("q", e.target.value)}
         />
+
+        <select
+          value={category}
+          onChange={(e) => updateParam("category", e.target.value)}
+        >
+          <option value="">All categories</option>
+          {categories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
+        </select>
       </div>
 
-      <div className="product-grid">
-        {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {filteredProducts.length === 0 ? (
+        <p>No products match your filters.</p>
+      ) : (
+        <div className="product-grid">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
