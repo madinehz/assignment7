@@ -50,3 +50,10 @@ button {
   align-items: center;
   margin-top: 16px;
 }
+
+.navbar-right {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
