@@ -1,10 +1,12 @@
 import { Link, useNavigate, useParams } from "react-router";
 import { useFetch } from "../hooks/useFetch";
 import { fetchProduct } from "../api/productsApi";
+import { useCartStore } from "../store/cartStore";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const addItem = useCartStore((state) => state.addItem);
   const { loading, error, data: product } = useFetch(
     (signal) => fetchProduct(id, signal),
     [id]
@@ -38,6 +40,7 @@ export default function ProductDetail() {
       </p>
 
       <div className="detail-actions">
+        <button onClick={() => addItem(product)}>Add to cart</button>
         <Link to={`/products/${nextId}`}>Next product →</Link>
       </div>
     </div>
