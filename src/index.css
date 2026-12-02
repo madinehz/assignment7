@@ -1,19 +1,89 @@
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+.app.light {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --border: #dddddd;
+  --card: #f7f7f7;
+  --link: #1a5fd0;
+}
+
+.app.dark {
+  --bg: #18181b;
+  --text: #f4f4f5;
+  --border: #3f3f46;
+  --card: #27272a;
+  --link: #7aa7ff;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app a {
+  color: var(--link);
+}
+
+.navbar {
+  display: flex;
   gap: 16px;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
 }
 
-.product-card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 12px;
+.navbar a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.product-card img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
+.navbar a.active {
+  font-weight: bold;
+  border-bottom: 2px solid currentColor;
+}
+
+.navbar-right {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+main {
+  flex: 1;
+  padding: 20px;
+}
+
+footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+input,
+select,
+button {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .error {
@@ -30,7 +100,26 @@
 .filters select {
   padding: 8px;
   font-size: 14px;
-} 
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--card);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
 
 .product-detail img {
   display: block;
@@ -39,23 +128,11 @@
   border-radius: 8px;
 }
 
-button {
-  padding: 8px 14px;
-  cursor: pointer;
-}
-
 .detail-actions {
   display: flex;
   gap: 12px;
   align-items: center;
   margin-top: 16px;
-}
-
-.navbar-right {
-  margin-left: auto;
-  display: flex;
-  gap: 12px;
-  align-items: center;
 }
 
 .login-form {
@@ -80,7 +157,7 @@ button {
   align-items: center;
   gap: 16px;
   padding: 10px 0;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--border);
 }
 
 .cart-title {
@@ -96,14 +173,4 @@ button {
 .cart-total {
   font-size: 18px;
   font-weight: bold;
-}
-
-.app.light {
-  background: #ffffff;
-  color: #1a1a1a;
-}
-
-.app.dark {
-  background: #18181b;
-  color: #f4f4f5;
 }
