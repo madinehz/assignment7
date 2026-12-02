@@ -97,3 +97,13 @@ button {
   font-size: 18px;
   font-weight: bold;
 }
+
+.app.light {
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.app.dark {
+  background: #18181b;
+  color: #f4f4f5;
+}
