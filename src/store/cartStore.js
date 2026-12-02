@@ -1,7 +1,20 @@
 import { create } from "zustand";
 
+const STORAGE_KEY = "cart";
+
+function loadItems() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === null) return [];
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export const useCartStore = create((set) => ({
-  items: [],
+  items: loadItems(),
 
   addItem: (product) =>
     set((state) => {
@@ -50,6 +63,12 @@ export const useCartStore = create((set) => ({
 
   clear: () => set({ items: [] }),
 }));
+
+useCartStore.subscribe((state, prevState) => {
+  if (state.items !== prevState.items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+  }
+});
 
 export const selectItemCount = (state) =>
   state.items.reduce((sum, item) => sum + item.quantity, 0);
