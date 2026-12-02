@@ -69,3 +69,31 @@ button {
   padding: 8px;
   font-size: 14px;
 }
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.cart-title {
+  flex: 1;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-total {
+  font-size: 18px;
+  font-weight: bold;
+}
